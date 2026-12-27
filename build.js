@@ -6,6 +6,7 @@ const path = require('path');
 const { AUTHOR, esc, page, sitemap } = require('./lib/layout.js');
 const terms = require('./data/glossary.json');
 const { GROUPS, GUIDES } = require('./data/pages.js');
+const FIGURES = require('./data/figures.js');
 
 const CHECKED = '2026-12-27';
 const site = {
@@ -40,7 +41,7 @@ write({
   body: `<h1>How AI works, in plain English</h1>
 <p class="lede">Short guides to AI models, retrieval, agents and AI security, with everyday examples. No maths needed.</p>
 <form class="search" action="glossary.html" role="search"><input aria-label="Search the AI glossary" name="q" type="search" placeholder="Look up a term, such as RAG or token"><button class="btn" type="submit">Search</button></form>
-<div class="two"><div class="read"><h2>Guides</h2>
+<div class="two"><div class="read">${FIGURES.answer}<h2>Guides</h2>
 <dl class="facts">${GUIDES.map((g) => `<dt><a href="${g.file}">${esc(g.name)}</a></dt><dd>${esc(g.short)}</dd>`).join('')}</dl>
 <h2>New to AI?</h2>
 <p>Read <a href="how-ai-works.html">how AI works</a> from top to bottom. It takes about ten minutes and explains the words that the other pages use. If you work in security, go to <a href="ai-threats.html">AI security threats</a> next.</p>
@@ -49,7 +50,13 @@ write({
 });
 
 for (const g of GUIDES) {
-  const body = fs.readFileSync(path.join(__dirname, '_content', g.file), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '_content', g.file), 'utf8');
+  const body = source.replace(/<!-- fig:(\w+) -->/g, (m, name) => {
+    if (!FIGURES[name]) throw new Error(`Unknown figure ${name} in ${g.file}`);
+    if (name !== 'stack') return FIGURES[name];
+    // The stack takes its layers from the headings on the page, top layer first
+    return FIGURES.stack([...source.matchAll(/<h2 id="([^"]+)">(\d\. .*?)<\/h2>\s*<p>(.*?)<\/p>/g)].map((x) => x.slice(1)).reverse());
+  });
   const parts = [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)];
   const next = GUIDES[GUIDES.indexOf(g) + 1];
   write({

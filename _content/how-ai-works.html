@@ -3,7 +3,7 @@
 <p>Ordinary software follows rules that people write. An AI system learns patterns from data and applies them to new input.</p>
 <dl class="facts"><dt>Ordinary software</dt><dd>If an email contains the word "prize", mark it as suspicious.</dd><dt>AI</dt><dd>Learn from thousands of emails, then weigh the sender, wording, links and layout together.</dd></dl>
 <h3>How the terms fit together</h3>
-<dl class="facts"><dt>Artificial intelligence</dt><dd>The broad goal: machines that do intelligent tasks.</dd><dt>Machine learning</dt><dd>One way to reach it: learn patterns from examples instead of writing every rule.</dd><dt>Deep learning</dt><dd>Machine learning with neural networks that have many layers.</dd><dt>Generative AI</dt><dd>Models that create text, code, images, audio or video.</dd><dt>Large language models</dt><dd>Generative models built for language and code. ChatGPT, Claude, Gemini and Copilot run on them.</dd></dl>
+<!-- fig:terms -->
 <h3>What AI does well and where it fails</h3>
 <p>It is good at summarising, drafting, sorting, translating and writing code. It is weak at truth, at judgement and at anything outside the data it has seen. An AI can sound certain and still be wrong, and it can invent a citation that does not exist.</p>
 <h2 id="ml-basic">Machine learning</h2>
@@ -16,12 +16,15 @@
 <p>Before deep learning, engineers had to choose the features by hand. A deep network finds useful features in the data, which helps when the rules are hard to write down.</p>
 <p>It can also learn the wrong thing. If every dog photo in the training set shows grass, the model may learn that grass means dog.</p>
 <h3>The training loop</h3>
-<ol class="steps"><li>The model makes a prediction.</li><li>The error is measured. This number is called the loss.</li><li>The model changes its internal numbers, called weights, to make the error a little smaller.</li><li>This repeats over many examples.</li></ol>
+<!-- fig:training -->
+<p>The model predicts, the error is measured, and the numbers inside the model move a little to make that error smaller. The error is called the loss, and the numbers are called weights.</p>
 <h2 id="llm-basic">How large language models work</h2>
 <p>A large language model (LLM) predicts the next piece of text, again and again. After "The capital of France is", it has learned that "Paris" is very likely. To predict well across books, code and conversations, it has to pick up grammar, facts and style.</p>
+<!-- fig:answer -->
 <dl class="facts"><dt>Tokens</dt><dd>Text is cut into chunks. A word such as "unbelievable" may become two or three tokens.</dd><dt>Embeddings</dt><dd>Each token becomes a list of numbers. Tokens with related meanings sit closer together, so "doctor" is nearer to "hospital" than to "volcano".</dd><dt>Attention</dt><dd>Each token looks at the others to work out what matters. In "The trophy did not fit in the suitcase because it was too big", attention links "it" to "trophy".</dd><dt>Context window</dt><dd>The amount of text the model can use at once: your question, earlier messages, instructions and documents. What does not fit is dropped or shortened.</dd><dt>Inference</dt><dd>Using the trained model to answer. Its weights do not change while you chat.</dd></dl>
 <p class="note">Fluent text is not the same as true text. Check important answers against a source.</p>
 <h2 id="f-training">How models are trained</h2>
+<!-- fig:stages -->
 <ol class="steps"><li><strong>Pre-training.</strong> The model reads a very large general dataset and learns to predict the next token.</li><li><strong>Supervised fine-tuning.</strong> It sees examples of instructions with good answers and learns to respond like an assistant.</li><li><strong>Preference tuning.</strong> People or AI judges compare answers, and the model is adjusted towards the ones they prefer. RLHF and DPO are two methods.</li></ol>
 <p>Many recent models also have a reinforcement learning stage on problems with checkable answers, such as maths and code. It teaches them to work through steps before they answer.</p>
 <h3>Fine-tuning and LoRA</h3>
@@ -31,7 +34,9 @@
 <p>A model repeats the errors in its data with full confidence. Good teams remove duplicates, filter bad examples and test on data that the model has not seen.</p>
 <h2 id="f-rag">Retrieval-augmented generation (RAG)</h2>
 <p>RAG finds relevant documents first, then asks the model to answer from them. An employee asks "What is the travel expense limit?" The system fetches the current policy and the model answers from that text.</p>
+<!-- fig:rag -->
 <ol class="steps"><li>Split documents into chunks.</li><li>Turn each chunk into an embedding and store it in a vector database.</li><li>Turn the question into an embedding too.</li><li>Fetch the closest chunks.</li><li>Give them to the model with the question, and ask it to cite them.</li></ol>
+<!-- fig:choose -->
 <h3>What makes RAG work better</h3>
 <dl class="facts"><dt>Chunk size</dt><dd>Small chunks lose context and large ones bring noise. A few hundred tokens with some overlap is a common start. Test with real questions.</dd><dt>Hybrid search</dt><dd>Search by meaning handles rephrasing. Keyword search handles exact terms such as product codes. Many systems use both.</dd><dt>Reranking</dt><dd>Fetch about 20 chunks quickly, then use a slower model to pick the best few.</dd></dl>
 <h3>The security side of RAG</h3>
