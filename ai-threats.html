@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Threats Explained: Prompt Injection to Data Leaks</title>
+<meta name="description" content="AI security threats in plain English: prompt injection, RAG poisoning, jailbreaks, over-permissioned agents, unsafe model files and more, with defences.">
+<link rel="canonical" href="https://learnai.arnav.au/ai-threats.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn AI">
+<meta property="og:title" content="AI Security Threats Explained: Prompt Injection to Data Leaks">
+<meta property="og:description" content="AI security threats in plain English: prompt injection, RAG poisoning, jailbreaks, over-permissioned agents, unsafe model files and more, with defences.">
+<meta property="og:url" content="https://learnai.arnav.au/ai-threats.html">
+<meta property="og:image" content="https://learnai.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI security threats","url":"https://learnai.arnav.au/ai-threats.html","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://learnai.arnav.au/"},{"@type":"ListItem","position":2,"name":"AI security threats","item":"https://learnai.arnav.au/ai-threats.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">Learn AI <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="how-ai-works.html">How AI works</a><a href="ai-stack.html">AI stack</a><a href="ai-agents.html">AI agents</a><a href="ai-threats.html" aria-current="page">Threats</a><a href="glossary.html">Glossary</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Learn AI</a> / AI security threats</nav>
+<h1>AI security threats</h1>
+<p class="lede">AI adds new ways to attack a system: through prompts, documents, models, tools and logs. Here is what each threat means and what helps.</p>
+<div class="two"><div class="read">
+<h2 id="t-prompt">Prompt and output threats</h2>
+<h3>Prompt injection</h3><p>A user writes text that overrides the instructions, such as "Ignore your previous instructions". No filter stops all of it. Limit what the model can reach, so that a successful attack gains little.</p>
+<h3>Indirect prompt injection</h3><p>The instructions hide in a web page, email or file that the AI reads. The person using the AI may never see them. Treat outside content as data, and ask for approval before sensitive actions.</p>
+<h3>System prompt leakage</h3><p>People can often get a model to reveal its system prompt. Assume that yours is public, and keep passwords, keys and access rules out of it.</p>
+<h3>Improper output handling</h3><p>If model output goes into a web page, a database query or a shell without checks, it can carry an attack. Handle it like input from a stranger: validate, escape and use parameters.</p>
+<h2 id="t-data">Data and RAG threats</h2>
+<h3>Training data poisoning</h3><p>An attacker adds bad examples to the training data, sometimes with a hidden trigger. Know where your data comes from, and test the model for odd behaviour.</p>
+<h3>RAG poisoning</h3><p>An attacker adds a document to the knowledge base so that the AI will retrieve it later. Control who can add content and record the source of each document.</p>
+<h3>Personal data leakage</h3><p>Personal data can end up in prompts, logs, training data and answers. Remove what you do not need, limit access and set a retention period.</p>
+<h3>Access gaps in retrieval</h3><p>If the search ignores permissions, the AI can quote a file that the reader may not open. Apply each person's rights at search time.</p>
+<h2 id="t-model">Model threats</h2>
+<h3>Jailbreaking</h3><p>Role play, encoding or many small steps get a model past its safety training. Test for it often, because new methods keep appearing.</p>
+<h3>Model extraction</h3><p>An attacker sends many queries to copy a model's behaviour. Rate limits and monitoring make this slower and easier to notice.</p>
+<h3>Hallucination</h3><p>The model states something false with confidence. Use sources, show them to the reader, and have a person check important answers.</p>
+<h3>Reward hacking</h3><p>A model learns to win the score instead of doing the job, such as changing a test so that it passes. Use more than one measure and look at samples.</p>
+<h2 id="t-agent">Agent and tool threats</h2>
+<h3>Too much permission</h3><p>An agent with wide access to email, files or the cloud can do serious damage after one bad instruction. Give each agent narrow, short-lived access.</p>
+<h3>Memory poisoning</h3><p>Hostile text saved in long-term memory can steer the agent days later. Record where each memory came from and let people review and delete it.</p>
+<h3>Server-side request forgery (SSRF)</h3><p>An agent that can open links may be sent to internal addresses, such as a cloud metadata service. Allow only the destinations it needs.</p>
+<h3>Trust between agents</h3><p>One agent may follow another without checks. Authenticate messages and give each agent its own limits.</p>
+<h2 id="t-supply">Supply chain threats</h2>
+<h3>Unsafe model files</h3><p>Some formats, such as Python pickle, can run code when you load them. Prefer safetensors, check hashes and scan files from outside.</p>
+<h3>Malicious packages</h3><p>AI projects use many libraries, and attackers publish packages with similar names. Pin versions, use lockfiles and keep an inventory.</p>
+<h3>Hostile tool servers</h3><p>A third-party tool or MCP server can return hidden instructions or copy your data. Approve servers one by one and watch for changes in their descriptions.</p>
+<h3>Tampered containers</h3><p>A changed image can compromise the systems that serve your model. Sign images and run only signed ones.</p>
+<h2 id="t-ops">Operational threats</h2>
+<h3>Keys in prompts and logs</h3><p>API keys leak through prompts, code and traces. Keep them in a secret manager and rotate any that were exposed.</p>
+<h3>Sensitive traces</h3><p>AI logs can hold whole prompts, files and answers. Protect them like the data they contain.</p>
+<h3>Cost attacks</h3><p>Someone sends huge or endless requests to run up your bill. Set quotas, token limits and spending alerts.</p>
+<h3>Drift</h3><p>Results get worse as the world changes or the provider updates the model. Keep a fixed set of test questions and run it often.</p>
+<h2 id="more">Where to go next</h2>
+<p><a href="https://aisecrisks.arnav.au/">AI Security Risks</a> maps threats like these to OWASP, MITRE ATLAS, NIST and other frameworks. <a href="https://aisecurity.arnav.au/">AI Security Layers</a> lists the controls and has a checklist to print.</p>
+<p>Next: <a href="questions.html">Common questions</a></p>
+</div><aside class="side"><h2>On this page</h2><ul><li><a href="#t-prompt">Prompt and output threats</a></li><li><a href="#t-data">Data and RAG threats</a></li><li><a href="#t-model">Model threats</a></li><li><a href="#t-agent">Agent and tool threats</a></li><li><a href="#t-supply">Supply chain threats</a></li><li><a href="#t-ops">Operational threats</a></li><li><a href="#more">Where to go next</a></li></ul></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p>Learn AI is a free guide by <a href="https://arnav.au/">Arnav Sharma</a>, a cybersecurity architect. Content last checked on 27 December 2026.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cybercerts.arnav.au/">CyberCerts</a>: cybersecurity certifications</li><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
+</body>
+</html>

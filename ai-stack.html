@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Stack Explained in 9 Layers, from GPUs to Governance</title>
+<meta name="description" content="The AI stack in nine layers: hardware, data, training, model weights, inference, safety, agents, applications and governance, each with short examples.">
+<link rel="canonical" href="https://learnai.arnav.au/ai-stack.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn AI">
+<meta property="og:title" content="The AI Stack Explained in 9 Layers, from GPUs to Governance">
+<meta property="og:description" content="The AI stack in nine layers: hardware, data, training, model weights, inference, safety, agents, applications and governance, each with short examples.">
+<meta property="og:url" content="https://learnai.arnav.au/ai-stack.html">
+<meta property="og:image" content="https://learnai.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The AI stack in nine layers","url":"https://learnai.arnav.au/ai-stack.html","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://learnai.arnav.au/"},{"@type":"ListItem","position":2,"name":"The AI stack","item":"https://learnai.arnav.au/ai-stack.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">Learn AI <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="how-ai-works.html">How AI works</a><a href="ai-stack.html" aria-current="page">AI stack</a><a href="ai-agents.html">AI agents</a><a href="ai-threats.html">Threats</a><a href="glossary.html">Glossary</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Learn AI</a> / The AI stack</nav>
+<h1>The AI stack in nine layers</h1>
+<p class="lede">Everything needed to build and run AI, from the chips at the bottom to the rules at the top.</p>
+<div class="two"><div class="read">
+<h2 id="compute">1. Compute and hardware</h2>
+<p>The chips and servers that train and run models.</p>
+<dl class="facts"><dt>GPU</dt><dd>Does many calculations at the same time. Training is mostly large matrix multiplication, which suits it.</dd><dt>TPU</dt><dd>Google's own chip for machine learning, used for Gemini and offered in Google Cloud.</dd><dt>NPU</dt><dd>A small AI chip in phones and laptops, for jobs such as live transcription on the device.</dd><dt>Memory</dt><dd>Often the real limit. A model with 70 billion parameters needs about 140 GB for its weights at 16 bits each, or about 35 GB at 4 bits.</dd></dl>
+<h2 id="data">2. Data and embeddings</h2>
+<p>What a model learns from, and how systems search by meaning.</p>
+<dl class="facts"><dt>Training data</dt><dd>Text, code, images, audio or records used to teach the model.</dd><dt>Embeddings</dt><dd>Numbers that stand for meaning. A search for "password reset problem" can find an article called "account recovery steps".</dd><dt>Vector database</dt><dd>Stores embeddings and finds the closest ones quickly.</dd><dt>RAG</dt><dd>Fetches documents and gives them to the model. See <a href="how-ai-works.html#f-rag">how RAG works</a>.</dd></dl>
+<h2 id="training">3. Training</h2>
+<p>How a model is made and improved.</p>
+<dl class="facts"><dt>Pre-training</dt><dd>Broad learning from a very large dataset.</dd><dt>Fine-tuning</dt><dd>Extra training on examples of good answers.</dd><dt>Preference tuning</dt><dd>Adjusting the model towards answers that people prefer.</dd><dt>Evaluation</dt><dd>Tests of ability, safety and bias before release, such as whether a coding model can fix real bugs.</dd></dl>
+<h2 id="weights">4. Weights and adaptation</h2>
+<p>The learned numbers, and ways to change them.</p>
+<dl class="facts"><dt>Weights</dt><dd>The numbers that hold what the model learned. Whoever has the file has the model, so protect it.</dd><dt>LoRA adapters</dt><dd>Small add-ons that change behaviour without retraining the whole model.</dd><dt>Quantisation</dt><dd>Storing weights with fewer bits. It saves memory and can cost some quality.</dd></dl>
+<h2 id="serving">5. Inference and serving</h2>
+<p>How a trained model answers people quickly and at a fair cost.</p>
+<dl class="facts"><dt>KV cache</dt><dd>Keeps work already done on earlier tokens, so that the model does not repeat it for each new token.</dd><dt>Batching</dt><dd>Handles many requests together to use the GPU fully.</dd><dt>Latency</dt><dd>Time to the first token matters most for chat and voice. Cost per token matters most for bulk jobs.</dd></dl>
+<h2 id="safety">6. Safety and alignment</h2>
+<p>What keeps a system useful and limits harm.</p>
+<dl class="facts"><dt>System instructions</dt><dd>Set the role and limits of the assistant. They guide the model but they are not a security boundary.</dd><dt>Guardrails</dt><dd>Filters on input and output. They catch many problems and can be bypassed.</dd><dt>Human review</dt><dd>A person approves important actions, such as an email to a customer.</dd><dt>Red teaming</dt><dd>People attack the system on purpose to find weak points first.</dd></dl>
+<h2 id="agents">7. Agents and orchestration</h2>
+<p>Models that use tools and take several steps.</p>
+<dl class="facts"><dt>Tools</dt><dd>Search, files, email, code and APIs. Many products connect them with the Model Context Protocol (MCP).</dd><dt>Planning</dt><dd>The agent splits a goal into steps, acts, checks the result and adjusts.</dd><dt>Memory</dt><dd>Facts and preferences kept between steps or sessions.</dd><dt>Orchestrator</dt><dd>The code around the model. It decides which tools are allowed and keeps track of state.</dd></dl>
+<p>There is a full page on <a href="ai-agents.html">AI agents</a>.</p>
+<h2 id="application">8. Application</h2>
+<p>What people see and use.</p>
+<dl class="facts"><dt>Chat</dt><dd>Ask in plain language, such as "How do I reset MFA?"</dd><dt>Copilot</dt><dd>Help inside a tool that you already use, such as a code editor.</dd><dt>Automation</dt><dd>AI inside forms, tickets and approvals.</dd><dt>Monitoring</dt><dd>Records of prompts, tool calls, errors, delay and cost, so you can find out why an answer was wrong.</dd></dl>
+<h2 id="governance">9. Governance</h2>
+<p>Who is responsible, and what the rules are.</p>
+<dl class="facts"><dt>AI policy</dt><dd>Approved uses, data that must stay out, and who reviews what.</dd><dt>Risk levels</dt><dd>A grammar checker needs few controls. A tool that screens job candidates needs many.</dd><dt>Audit trail</dt><dd>A log of what the model saw, which tools it called and what it returned.</dd><dt>Law and standards</dt><dd>Privacy law, the EU AI Act, the NIST AI Risk Management Framework and ISO/IEC 42001 are common starting points.</dd></dl>
+<p>For the risks and controls in each layer, see <a href="https://aisecurity.arnav.au/">AI Security Layers</a>.</p>
+<p>Next: <a href="ai-agents.html">AI agents</a></p>
+</div><aside class="side"><h2>On this page</h2><ul><li><a href="#compute">1. Compute and hardware</a></li><li><a href="#data">2. Data and embeddings</a></li><li><a href="#training">3. Training</a></li><li><a href="#weights">4. Weights and adaptation</a></li><li><a href="#serving">5. Inference and serving</a></li><li><a href="#safety">6. Safety and alignment</a></li><li><a href="#agents">7. Agents and orchestration</a></li><li><a href="#application">8. Application</a></li><li><a href="#governance">9. Governance</a></li></ul></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p>Learn AI is a free guide by <a href="https://arnav.au/">Arnav Sharma</a>, a cybersecurity architect. Content last checked on 27 December 2026.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cybercerts.arnav.au/">CyberCerts</a>: cybersecurity certifications</li><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
+</body>
+</html>

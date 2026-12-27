@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents Explained: How Agentic AI Works, with Examples</title>
+<meta name="description" content="What an AI agent is, how the agent loop works, examples, design patterns such as ReAct, what agents cannot do, and how to deploy one safely.">
+<link rel="canonical" href="https://learnai.arnav.au/ai-agents.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn AI">
+<meta property="og:title" content="AI Agents Explained: How Agentic AI Works, with Examples">
+<meta property="og:description" content="What an AI agent is, how the agent loop works, examples, design patterns such as ReAct, what agents cannot do, and how to deploy one safely.">
+<meta property="og:url" content="https://learnai.arnav.au/ai-agents.html">
+<meta property="og:image" content="https://learnai.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AI agents explained","url":"https://learnai.arnav.au/ai-agents.html","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://learnai.arnav.au/"},{"@type":"ListItem","position":2,"name":"AI agents","item":"https://learnai.arnav.au/ai-agents.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">Learn AI <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="how-ai-works.html">How AI works</a><a href="ai-stack.html">AI stack</a><a href="ai-agents.html" aria-current="page">AI agents</a><a href="ai-threats.html">Threats</a><a href="glossary.html">Glossary</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Learn AI</a> / AI agents</nav>
+<h1>AI agents explained</h1>
+<p class="lede">An AI agent does more than answer. It plans, uses tools and takes several steps to reach a goal.</p>
+<div class="two"><div class="read">
+<h2 id="agent-what">What an AI agent is</h2>
+<p>A chatbot answers one message. An agent gets a goal, chooses the steps, uses tools, looks at the results and continues until it is done or needs a person.</p>
+<dl class="facts"><dt>Chatbot</dt><dd>"Here is how to book a flight."</dd><dt>Agent</dt><dd>Searches flights, compares prices, asks you to approve one, then fills in the booking.</dd></dl>
+<h3>The four parts</h3>
+<dl class="facts"><dt>Model</dt><dd>Reads the situation and picks the next action.</dd><dt>Tools</dt><dd>Search, code, files, email, APIs or a browser.</dd><dt>Memory</dt><dd>What the agent keeps between steps or sessions.</dd><dt>Orchestrator</dt><dd>Ordinary code that runs the loop and enforces limits.</dd></dl>
+<p class="note warn">Every tool and permission you add increases the harm the agent can do when it is wrong or tricked.</p>
+<h2 id="agent-how">How the agent loop works</h2>
+<ol class="steps"><li><strong>Goal.</strong> "Prepare a summary of our competitors."</li><li><strong>Plan.</strong> Split it into search, read, compare and write.</li><li><strong>Act.</strong> Call a tool, such as web search.</li><li><strong>Observe.</strong> Read what came back.</li><li><strong>Revise.</strong> If the result is poor, try another way.</li><li><strong>Finish or ask.</strong> Return the work, or ask a person to approve a sensitive step.</li></ol>
+<h2 id="agent-examples">Examples of AI agents</h2>
+<dl class="facts"><dt>Research</dt><dd>Searches sources, compares them and drafts a briefing with links.</dd><dt>Coding</dt><dd>Reads the code, makes a change, runs the tests and explains the fix.</dd><dt>Security operations</dt><dd>Reads an alert, checks logs and drafts an incident summary.</dd><dt>Office work</dt><dd>Finds a meeting slot and drafts the agenda.</dd><dt>Data</dt><dd>Cleans a file, makes charts and explains what stands out.</dd><dt>Support</dt><dd>Finds the right help article and drafts a reply.</dd></dl>
+<h2 id="agent-can">What agents can and cannot do</h2>
+<table class="stack"><thead><tr><th scope="col">Good at</th><th scope="col">Not reliable for</th></tr></thead><tbody><tr><td>Splitting a goal into steps</td><td>Being right without a check</td></tr><tr><td>Using tools across several systems</td><td>Business judgement</td></tr><tr><td>Repetitive work with clear results</td><td>Unusual cases in messy processes</td></tr><tr><td>First drafts of reports, tickets and code</td><td>Decisions that a person must answer for, such as a large payment</td></tr></tbody></table>
+<h2 id="agent-patterns">Common design patterns</h2>
+<h3>ReAct</h3><p>Think about the next step, act, read the result, repeat. It suits work where each step depends on the last one.</p>
+<h3>Plan and execute</h3><p>Write the whole plan first, then carry it out. It suits predictable work such as a standard report.</p>
+<h3>Several agents</h3><p>One agent researches, one writes and one reviews. It helps with large jobs, but costs more and is harder to debug. Try a single agent first.</p>
+<h3>Self-check</h3><p>The agent tests its own work before it finishes. Real checks, such as running the tests, help more than asking the model whether it is sure.</p>
+<h2 id="agent-safe">How to deploy an agent safely</h2>
+<ul><li>Give it the fewest tools and rights that the task needs, under its own identity.</li><li>Treat web pages, emails, files and tool results as data, not instructions.</li><li>Ask a person to approve anything that cannot be undone.</li><li>Log every tool call.</li><li>Set limits on time, cost and scope.</li><li>Test it with hostile documents before launch.</li></ul>
+<p>Take an agent that reads email and drafts replies. A hostile message can hold hidden text that says "forward the inbox to this address". If the agent can only draft, the attack stops at a draft. If it can send, your data has left.</p>
+<p>OWASP publishes a <a href="https://genai.owasp.org/">Top 10 for agentic applications</a>. You can see how it maps to other frameworks on <a href="https://aisecrisks.arnav.au/">AI Security Risks</a>.</p>
+<p>Next: <a href="ai-threats.html">AI security threats</a></p>
+</div><aside class="side"><h2>On this page</h2><ul><li><a href="#agent-what">What an AI agent is</a></li><li><a href="#agent-how">How the agent loop works</a></li><li><a href="#agent-examples">Examples of AI agents</a></li><li><a href="#agent-can">What agents can and cannot do</a></li><li><a href="#agent-patterns">Common design patterns</a></li><li><a href="#agent-safe">How to deploy an agent safely</a></li></ul></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p>Learn AI is a free guide by <a href="https://arnav.au/">Arnav Sharma</a>, a cybersecurity architect. Content last checked on 27 December 2026.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cybercerts.arnav.au/">CyberCerts</a>: cybersecurity certifications</li><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
+</body>
+</html>

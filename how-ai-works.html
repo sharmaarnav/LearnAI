@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI Works: Machine Learning, LLMs, Training and RAG</title>
+<meta name="description" content="How AI works in plain English: machine learning, deep learning, large language models, tokens, attention, training, fine-tuning and RAG, with examples.">
+<link rel="canonical" href="https://learnai.arnav.au/how-ai-works.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn AI">
+<meta property="og:title" content="How AI Works: Machine Learning, LLMs, Training and RAG">
+<meta property="og:description" content="How AI works in plain English: machine learning, deep learning, large language models, tokens, attention, training, fine-tuning and RAG, with examples.">
+<meta property="og:url" content="https://learnai.arnav.au/how-ai-works.html">
+<meta property="og:image" content="https://learnai.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How AI works","url":"https://learnai.arnav.au/how-ai-works.html","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"},"dateModified":"2026-12-27"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn AI","item":"https://learnai.arnav.au/"},{"@type":"ListItem","position":2,"name":"How AI works","item":"https://learnai.arnav.au/how-ai-works.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">Learn AI <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="how-ai-works.html" aria-current="page">How AI works</a><a href="ai-stack.html">AI stack</a><a href="ai-agents.html">AI agents</a><a href="ai-threats.html">Threats</a><a href="glossary.html">Glossary</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Learn AI</a> / How AI works</nav>
+<h1>How AI works</h1>
+<p class="lede">From spam filters to chatbots, most modern AI learns patterns from examples. This page explains how, one idea at a time.</p>
+<div class="two"><div class="read">
+<h2 id="ai-basic">What AI is</h2>
+<p>Artificial intelligence is software that does tasks we normally link with human thinking, such as reading, recognising images, predicting and planning. It is an umbrella term, not one technology.</p>
+<p>Ordinary software follows rules that people write. An AI system learns patterns from data and applies them to new input.</p>
+<dl class="facts"><dt>Ordinary software</dt><dd>If an email contains the word "prize", mark it as suspicious.</dd><dt>AI</dt><dd>Learn from thousands of emails, then weigh the sender, wording, links and layout together.</dd></dl>
+<h3>How the terms fit together</h3>
+<dl class="facts"><dt>Artificial intelligence</dt><dd>The broad goal: machines that do intelligent tasks.</dd><dt>Machine learning</dt><dd>One way to reach it: learn patterns from examples instead of writing every rule.</dd><dt>Deep learning</dt><dd>Machine learning with neural networks that have many layers.</dd><dt>Generative AI</dt><dd>Models that create text, code, images, audio or video.</dd><dt>Large language models</dt><dd>Generative models built for language and code. ChatGPT, Claude, Gemini and Copilot run on them.</dd></dl>
+<h3>What AI does well and where it fails</h3>
+<p>It is good at summarising, drafting, sorting, translating and writing code. It is weak at truth, at judgement and at anything outside the data it has seen. An AI can sound certain and still be wrong, and it can invent a citation that does not exist.</p>
+<h2 id="ml-basic">Machine learning</h2>
+<p>Machine learning means learning patterns from examples. Take a spam filter:</p>
+<ol class="steps"><li><strong>Collect examples.</strong> Old emails, each labelled "spam" or "not spam".</li><li><strong>Train the model.</strong> It learns which signals are common in spam, such as odd links, urgency and unknown senders.</li><li><strong>Use the model.</strong> A new email arrives and the model predicts which group it belongs to.</li></ol>
+<h3>Three ways to learn</h3>
+<dl class="facts"><dt>Supervised</dt><dd>The examples carry the right answer, such as emails already marked as spam.</dd><dt>Unsupervised</dt><dd>No answers are given. The model finds groups by itself, such as customers who behave alike.</dd><dt>Reinforcement</dt><dd>The model tries actions and gets rewards, such as a program that learns to win a game.</dd></dl>
+<h2 id="dl-basic">Deep learning</h2>
+<p>A neural network is a stack of simple calculations. In a network that recognises cats, the first layers pick up edges, later layers combine them into eyes and ears, and the last layers put the clues together.</p>
+<p>Before deep learning, engineers had to choose the features by hand. A deep network finds useful features in the data, which helps when the rules are hard to write down.</p>
+<p>It can also learn the wrong thing. If every dog photo in the training set shows grass, the model may learn that grass means dog.</p>
+<h3>The training loop</h3>
+<ol class="steps"><li>The model makes a prediction.</li><li>The error is measured. This number is called the loss.</li><li>The model changes its internal numbers, called weights, to make the error a little smaller.</li><li>This repeats over many examples.</li></ol>
+<h2 id="llm-basic">How large language models work</h2>
+<p>A large language model (LLM) predicts the next piece of text, again and again. After "The capital of France is", it has learned that "Paris" is very likely. To predict well across books, code and conversations, it has to pick up grammar, facts and style.</p>
+<dl class="facts"><dt>Tokens</dt><dd>Text is cut into chunks. A word such as "unbelievable" may become two or three tokens.</dd><dt>Embeddings</dt><dd>Each token becomes a list of numbers. Tokens with related meanings sit closer together, so "doctor" is nearer to "hospital" than to "volcano".</dd><dt>Attention</dt><dd>Each token looks at the others to work out what matters. In "The trophy did not fit in the suitcase because it was too big", attention links "it" to "trophy".</dd><dt>Context window</dt><dd>The amount of text the model can use at once: your question, earlier messages, instructions and documents. What does not fit is dropped or shortened.</dd><dt>Inference</dt><dd>Using the trained model to answer. Its weights do not change while you chat.</dd></dl>
+<p class="note">Fluent text is not the same as true text. Check important answers against a source.</p>
+<h2 id="f-training">How models are trained</h2>
+<ol class="steps"><li><strong>Pre-training.</strong> The model reads a very large general dataset and learns to predict the next token.</li><li><strong>Supervised fine-tuning.</strong> It sees examples of instructions with good answers and learns to respond like an assistant.</li><li><strong>Preference tuning.</strong> People or AI judges compare answers, and the model is adjusted towards the ones they prefer. RLHF and DPO are two methods.</li></ol>
+<p>Many recent models also have a reinforcement learning stage on problems with checkable answers, such as maths and code. It teaches them to work through steps before they answer.</p>
+<h3>Fine-tuning and LoRA</h3>
+<p>Pre-training a large model can cost millions of dollars. Fine-tuning adapts an existing model to your task for far less. LoRA goes further: it freezes the model and trains small add-on matrices, so one GPU may be enough.</p>
+<p>Fine-tuning suits style, format and narrow tasks. For facts that change, such as company policy, retrieval is usually the better choice.</p>
+<h3>Why data quality matters</h3>
+<p>A model repeats the errors in its data with full confidence. Good teams remove duplicates, filter bad examples and test on data that the model has not seen.</p>
+<h2 id="f-rag">Retrieval-augmented generation (RAG)</h2>
+<p>RAG finds relevant documents first, then asks the model to answer from them. An employee asks "What is the travel expense limit?" The system fetches the current policy and the model answers from that text.</p>
+<ol class="steps"><li>Split documents into chunks.</li><li>Turn each chunk into an embedding and store it in a vector database.</li><li>Turn the question into an embedding too.</li><li>Fetch the closest chunks.</li><li>Give them to the model with the question, and ask it to cite them.</li></ol>
+<h3>What makes RAG work better</h3>
+<dl class="facts"><dt>Chunk size</dt><dd>Small chunks lose context and large ones bring noise. A few hundred tokens with some overlap is a common start. Test with real questions.</dd><dt>Hybrid search</dt><dd>Search by meaning handles rephrasing. Keyword search handles exact terms such as product codes. Many systems use both.</dd><dt>Reranking</dt><dd>Fetch about 20 chunks quickly, then use a slower model to pick the best few.</dd></dl>
+<h3>The security side of RAG</h3>
+<p>Retrieved text goes straight into the model's context. If an attacker can add a document, they can add instructions. Limit who can add content, respect each reader's access rights when you search, and treat retrieved text as data. See <a href="ai-threats.html#t-data">data and RAG threats</a>.</p>
+<p>Next: <a href="ai-stack.html">The AI stack</a></p>
+</div><aside class="side"><h2>On this page</h2><ul><li><a href="#ai-basic">What AI is</a></li><li><a href="#ml-basic">Machine learning</a></li><li><a href="#dl-basic">Deep learning</a></li><li><a href="#llm-basic">How large language models work</a></li><li><a href="#f-training">How models are trained</a></li><li><a href="#f-rag">Retrieval-augmented generation (RAG)</a></li></ul></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p>Learn AI is a free guide by <a href="https://arnav.au/">Arnav Sharma</a>, a cybersecurity architect. Content last checked on 27 December 2026.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cybercerts.arnav.au/">CyberCerts</a>: cybersecurity certifications</li><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
+</body>
+</html>
